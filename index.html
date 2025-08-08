@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List App</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-blue-100 min-h-screen font-sans">
+  <!-- Header -->
+  <header class="text-center bg-white shadow-md py-4 mb-4">
+    <h1 class="text-4xl font-bold text-blue-700">Todo List Application</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4">
+    <!-- Form Input Todo -->
+    <form class="bg-white p-6 rounded-lg shadow-md mb-6">
+      <div class="flex flex-col md:flex-row items-center gap-4">
+        <input type="text" id="todo-input" placeholder="Add a new todo"
+          class="flex-1 border border-gray-300 p-2 rounded-md" />
+        <input type="date" id="date-input" class="border border-gray-300 p-2 rounded-md" />
+        <button type="button" onclick="validateForm()"
+          class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md">+ Add</button>
+      </div>
+    </form>
+
+    <!-- Action Buttons: Filter & Delete All -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div class="flex items-center gap-2">
+        <input type="date" id="filter-date" class="border border-gray-300 p-2 rounded-md" />
+        <button onclick="filterTodos()"
+          class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md">Filter</button>
+        <button onclick="resetFilter()"
+          class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md">Reset</button>
+      </div>
+      <button onclick="clearTodos()"
+        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md self-start sm:self-auto">Delete All</button>
+    </section>
+
+    <!-- Todo List Display -->
+    <section id="todo-list" class="bg-white p-6 rounded-lg shadow-md">
+      <p class="text-gray-600 text-center">No todos added yet.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center mt-10 text-gray-400 text-sm">
+    © 2025 Todo List Application
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js" defer></script>
+</body>
+
+</html>
