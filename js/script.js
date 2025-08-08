@@ -18,7 +18,8 @@ function validateForm() {
     }
 
     resetForm();
-    displayTodos(); // Tampilkan ulang setelah tambah/update
+    displayTodos();
+    saveTodos(); // ✅ simpan setiap kali menambah/update
 }
 
 // Tambah todo baru
@@ -71,9 +72,10 @@ function deleteTodo(index) {
     todoList.splice(index, 1);
     displayTodos();
     resetForm();
+    saveTodos(); // ✅ simpan setelah delete
 }
 
-// ✅ Perbaikan: Hapus semua todo dan refresh tampilan
+// ✅ Perbaikan: Hapus semua todo dan simpan ke localStorage
 function clearTodos() {
     if (todoList.length === 0) {
         alert("Todo list is already empty.");
@@ -82,8 +84,9 @@ function clearTodos() {
 
     if (confirm("Are you sure you want to delete all todos?")) {
         todoList = [];
+        saveTodos();     // ✅ simpan perubahan kosong
         resetForm();
-        resetFilter();  // Akan memanggil displayTodos()
+        resetFilter();   // Akan panggil displayTodos()
     }
 }
 
@@ -118,3 +121,19 @@ function resetFilter() {
     document.getElementById('filter-date').value = '';
     displayTodos();
 }
+
+// ✅ Simpan ke localStorage
+function saveTodos() {
+    localStorage.setItem('todos', JSON.stringify(todoList));
+}
+
+// ✅ Muat data dari localStorage saat halaman dibuka
+function loadTodos() {
+    const stored = localStorage.getItem('todos');
+    if (stored) {
+        todoList = JSON.parse(stored);
+        displayTodos();
+    }
+}
+
+loadTodos(); // ✅ panggil saat awal halaman dibuka

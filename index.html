@@ -22,7 +22,7 @@
   <!-- Main Content -->
   <main class="max-w-4xl mx-auto px-4">
     <!-- Form Input Todo -->
-    <form class="bg-white p-6 rounded-lg shadow-md mb-6">
+    <form class="bg-white p-6 rounded-lg shadow-md mb-6" onsubmit="return false;">
       <div class="flex flex-col md:flex-row items-center gap-4">
         <input type="text" id="todo-input" placeholder="Add a new todo"
           class="flex-1 border border-gray-300 p-2 rounded-md" />
@@ -36,12 +36,12 @@
     <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div class="flex items-center gap-2">
         <input type="date" id="filter-date" class="border border-gray-300 p-2 rounded-md" />
-        <button onclick="filterTodos()"
+        <button type="button" onclick="filterTodos()"
           class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md">Filter</button>
-        <button onclick="resetFilter()"
+        <button type="button" onclick="resetFilter()"
           class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md">Reset</button>
       </div>
-      <button onclick="clearTodos()"
+      <button type="button" onclick="clearTodos()"
         class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md self-start sm:self-auto">Delete All</button>
     </section>
 
@@ -56,8 +56,8 @@
     © 2025 Todo List Application
   </footer>
 
-  <!-- JavaScript -->
-  <script src="js/script.js" defer></script>
+  <!-- JavaScript (JANGAN pakai defer jika bermasalah) -->
+  <script src="js/script.js"></script>
 </body>
 
 </html>
